@@ -15,8 +15,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/:city(hyderabad|bhubaneswar)/services",
-        destination: "/:city/gallery",
+        source: "/sitemap_index.xml",
+        destination: "/sitemap.xml",
         permanent: true,
       },
       {

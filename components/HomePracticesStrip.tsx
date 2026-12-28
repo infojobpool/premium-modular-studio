@@ -16,8 +16,8 @@ const PRACTICES = [
     lead: "Kitchens, living, and full-home interiors signed off in 3D before site.",
     image: "/gallery/sheeba-villa-157/living-curved-sofa.jpg",
     alt: "Living interior with curved sofa, aquarium niche, and marble TV wall",
-    href: (city: string) => `/${city}/gallery`,
-    cta: "View interiors",
+    href: (city: string) => `/${city}/services`,
+    cta: "Explore interior design services",
   },
   {
     slug: "architecture",

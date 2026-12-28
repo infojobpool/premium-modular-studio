@@ -1,10 +1,12 @@
 import { CITY_PAGE_COPY } from "@/lib/city-page-copy";
-import { BLOG_POSTS } from "@/lib/blog-posts";
+import { getCityBlogPosts } from "@/lib/blog-posts";
+import { SERVICE_PAGES } from "@/lib/service-pages";
 import type { StudioLocationId } from "@/lib/locations";
 
 /** City sub-routes included in sitemap and future SEO admin. */
 export const CITY_SUBPAGES = [
   "about",
+  "services",
   "gallery",
   "architecture",
   "landscaping",
@@ -44,7 +46,11 @@ export function getPublicSitemapEntries(): SitemapEntry[] {
       });
     }
 
-    for (const post of BLOG_POSTS) {
+    for (const service of SERVICE_PAGES) {
+      entries.push({ path: `/${city}/services/${service.slug}`, changeFrequency: "monthly", priority: 0.8 });
+    }
+
+    for (const post of getCityBlogPosts(city)) {
       entries.push({
         path: `/${city}/blog/${post.slug}`,
         changeFrequency: "monthly",

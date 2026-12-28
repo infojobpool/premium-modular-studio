@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogPost, BlogPostSection } from "@/lib/blog-posts";
-import { BLOG_POSTS, blogPostHref } from "@/lib/blog-posts";
+import { getCityBlogPosts, blogPostHref } from "@/lib/blog-posts";
 import { CONTENT_MAX, PAGE_GUTTER_X } from "@/lib/interior-images";
-import { cityVenueLine, type StudioLocationId } from "@/lib/locations";
+import { cityVenueLine, STUDIO_LOCATIONS, type StudioLocationId } from "@/lib/locations";
 import { FOCUS_RING } from "@/lib/ui-classes";
 import { Reveal } from "./Reveal";
 
@@ -279,8 +279,8 @@ export function BlogArticle({ city, cityLabel, post }: Props) {
               info@vividin2erio.com
             </a>{" "}
             or call{" "}
-            <a href="tel:+919121821616" className="font-semibold text-ink hover:text-accent-strong">
-              +91 91218 21616
+            <a href={STUDIO_LOCATIONS[city as StudioLocationId].phoneHref} className="font-semibold text-ink hover:text-accent-strong">
+              {STUDIO_LOCATIONS[city as StudioLocationId].phoneDisplay}
             </a>
             . Book {venueNoun === "office" ? "an office" : "a studio"} visit and claim your free quotation.
           </p>
@@ -292,7 +292,7 @@ export function BlogArticle({ city, cityLabel, post }: Props) {
               Book consultation
             </Link>
             <Link
-              href={`/${city}/visit`}
+              href={`/${city}/contact`}
               className={`inline-flex rounded-full border border-ink/15 bg-canvas px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-accent/45 ${FOCUS_RING}`}
             >
               Visit {venueNoun}
@@ -301,11 +301,12 @@ export function BlogArticle({ city, cityLabel, post }: Props) {
         </div>
 
         <aside className="mt-16 border-t border-ink/10 pt-10">
+          <Link href={`/${city}/services`} className="font-semibold text-accent-strong hover:underline">Explore interior design services in {cityLabel} →</Link>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent-strong">
             More from the blog
           </p>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-            {BLOG_POSTS.filter((p) => p.slug !== post.slug)
+            {getCityBlogPosts(city).filter((p) => p.slug !== post.slug)
               .slice(0, 2)
               .map((other) => (
                 <li key={other.slug}>

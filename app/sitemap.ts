@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return getPublicSitemapEntries().map(({ path, changeFrequency, priority }) => ({
     url: path === "/" ? base : `${base}${path}`,
-    lastModified: new Date(),
     changeFrequency,
     priority,
   }));

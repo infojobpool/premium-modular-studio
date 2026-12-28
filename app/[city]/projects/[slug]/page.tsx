@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/SeoJsonLd";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { BeforeAfterCompare } from "@/components/BeforeAfterCompare";
@@ -56,6 +57,7 @@ export default async function CityProjectDetail({ params }: Props) {
 
   return (
     <main>
+      <BreadcrumbJsonLd crumbs={[{ name: cityLabel, path: `/${city}` }, { name: "Projects", path: `/${city}/projects` }, { name: project.name, path: `/${city}/projects/${slug}` }]} />
       <Header />
       <ProjectCaseStudy
         city={city}

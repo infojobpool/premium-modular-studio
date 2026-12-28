@@ -1,3 +1,5 @@
+import { BHUBANESWAR_BLOG_POSTS } from "./blog-bhubaneswar";
+
 const PORTFOLIO = "/gallery/portfolio";
 const SHEEBA = "/gallery/sheeba-villa-157";
 
@@ -333,8 +335,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   },
 ];
 
-export function getBlogPost(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find((post) => post.slug === slug);
+export function getCityBlogPosts(city: string): readonly BlogPost[] {
+  return city === "bhubaneswar" ? BHUBANESWAR_BLOG_POSTS : BLOG_POSTS;
+}
+
+export function getBlogPost(slug: string, city = "hyderabad"): BlogPost | undefined {
+  return getCityBlogPosts(city).find((post) => post.slug === slug);
 }
 
 export function blogPostHref(city: string, slug: string): string {

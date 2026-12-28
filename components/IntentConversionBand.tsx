@@ -72,7 +72,7 @@ export function IntentConversionBand() {
     {
       title: "Book a studio visit",
       line: "Walk materials, mock-ups, and lighting studies in person.",
-      href: `/${location.id}/visit`,
+      href: `/${location.id}/contact`,
       cta: "Plan a visit",
       event: "intent_visit",
     },
@@ -87,7 +87,7 @@ export function IntentConversionBand() {
     {
       title: "See how we work",
       line: "Milestones from brief to handoff—no surprises.",
-      href: `/${location.id}/process`,
+      href: `/${location.id}/about`,
       cta: "Our process",
       event: "intent_process",
     },

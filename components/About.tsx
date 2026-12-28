@@ -19,9 +19,9 @@ export function About() {
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent-strong">
               Luxury interior & architecture · {location.label}
             </p>
-            <h2 className="mt-4 font-display text-4xl tracking-tight text-ink sm:text-5xl">
+            <h1 className="mt-4 font-display text-4xl tracking-tight text-ink sm:text-5xl">
               {city.aboutHeading}
-            </h2>
+            </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted">{city.aboutLead}</p>
             <p className="mt-6 text-lg leading-relaxed text-muted">{city.aboutSecond}</p>
             <p className="mt-6 text-base leading-relaxed text-muted/90">{vividCopy.servicesIntro}</p>

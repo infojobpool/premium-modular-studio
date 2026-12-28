@@ -16,7 +16,9 @@ import {
   PROJECT_SEO_OVERRIDES,
   type PageSeoFields,
 } from "./page-seo-defaults";
-import { CITY_SUBPAGES } from "./routes";
+import { CITY_SUBPAGES, getPublicSitemapEntries } from "./routes";
+import { getBlogPost } from "@/lib/blog-posts";
+import { getServicePage } from "@/lib/service-pages";
 
 export type { PageSeoFields } from "./page-seo-defaults";
 export {
@@ -93,6 +95,18 @@ function fallbackSeoFields(path: string): (PageSeoFields & { pathname: string })
     return { pathname: path, ...CITY_HOME_SEO[city] };
   }
 
+  const blogMatch = rest.match(/^blog\/([^/]+)$/);
+  if (blogMatch) {
+    const post = getBlogPost(blogMatch[1]!, city);
+    if (post) return { pathname: path, title: post.title, description: post.summary, keywords: post.keywords };
+  }
+
+  const serviceMatch = rest.match(/^services\/([^/]+)$/);
+  if (serviceMatch) {
+    const service = getServicePage(serviceMatch[1]!);
+    if (service) return { pathname: path, title: `${service.title} in ${STUDIO_LOCATIONS[city].label}`, description: service.cities[city].introduction, focusKeyword: `${service.title} ${STUDIO_LOCATIONS[city].label}` };
+  }
+
   const projectMatch = rest.match(/^projects\/([^/]+)$/);
   if (projectMatch) {
     return fallbackProjectSeo(path, city, projectMatch[1]!);
@@ -137,14 +151,6 @@ export async function buildMetadataForPath(pathname: string): Promise<Metadata> 
 
 /** List all paths with SEO entries (CMS + project fallbacks). */
 export async function listEditableSeoPaths(): Promise<string[]> {
-  const cmsPaths = await loadSeoFromCms();
-  const paths = new Set(cmsPaths.keys());
-
-  for (const city of ["hyderabad", "bhubaneswar"] as StudioLocationId[]) {
-    for (const p of CITY_PAGE_COPY[city].galleryProjects) {
-      paths.add(`/${city}/projects/${p.slug}`);
-    }
-  }
-
-  return [...paths].sort();
+  // Legacy CMS rows for redirects remain available but are not public indexable routes.
+  return getPublicSitemapEntries().map((entry) => entry.path).sort();
 }

@@ -135,6 +135,9 @@ export function Footer() {
                   <Link href={`/${location.id}/about`} className={premiumLinkClass}>
                     <span className={premiumLinkUnderlineClass}>About</span>
                   </Link>
+                  <Link href={`/${location.id}/services`} className={premiumLinkClass}>
+                    <span className={premiumLinkUnderlineClass}>Services</span>
+                  </Link>
                   <Link href={`/${location.id}/gallery`} className={premiumLinkClass}>
                     <span className={premiumLinkUnderlineClass}>Gallery</span>
                   </Link>
