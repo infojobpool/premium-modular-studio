@@ -5,8 +5,10 @@ import Image from "next/image";
 import { CONTENT_MAX, interiorImages, PAGE_GUTTER_X } from "@/lib/interior-images";
 import { vividCopy, vividServices } from "@/lib/vivid-reference";
 import { Reveal } from "./Reveal";
+import { useStudioLocation } from "./LocationProvider";
 
 export function Services() {
+  const { location } = useStudioLocation();
   return (
     <section id="services" className="relative py-28">
       <div className={`mx-auto ${CONTENT_MAX} ${PAGE_GUTTER_X}`}>
@@ -14,9 +16,9 @@ export function Services() {
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent-strong">
             Services
           </p>
-          <h2 className="mt-4 font-display text-4xl tracking-tight text-ink sm:text-5xl md:text-6xl">
-            Design services crafted for excellence
-          </h2>
+          <h1 className="mt-4 font-display text-4xl tracking-tight text-ink sm:text-5xl md:text-6xl">
+            Interior design services in {location.label}
+          </h1>
           <p className="mt-6 max-w-3xl text-lg text-muted">{vividCopy.servicesIntro}</p>
         </Reveal>
 

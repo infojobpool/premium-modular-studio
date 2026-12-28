@@ -13,9 +13,7 @@ type InspirationPath =
   | "gallery"
   | "projects"
   | "services"
-  | "process"
   | "faq"
-  | "visit"
   | "contact";
 
 const cards: Array<{
@@ -44,8 +42,8 @@ const cards: Array<{
   },
   { title: "Warm neutral living", cta: "Explore shade", views: "2.1K", imageIndex: 3, path: "projects" },
   { title: "Accent wall moods", cta: "Explore shade", views: "2.1K", imageIndex: 4, path: "about" },
-  { title: "Open sky palette", cta: "Explore shade", views: "1.7K", imageIndex: 5, path: "process" },
-  { title: "Desert oasis tones", cta: "Explore catalogue", views: "2.0K", imageIndex: 6, path: "visit" },
+  { title: "Open sky palette", cta: "Explore shade", views: "1.7K", imageIndex: 5, path: "about" },
+  { title: "Desert oasis tones", cta: "Explore catalogue", views: "2.0K", imageIndex: 6, path: "contact" },
 ];
 
 export function InspirationStrip() {

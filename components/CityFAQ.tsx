@@ -18,9 +18,9 @@ export function CityFAQ() {
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent-strong">
             Frequently asked · {location.label}
           </p>
-          <h2 className="mt-4 font-display text-4xl tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl tracking-tight text-ink sm:text-5xl">
             Before you visit
-          </h2>
+          </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">
             Straight answers on coverage, timelines, and how we work—specific to this {venue}.
           </p>

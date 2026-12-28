@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { BLOG_POSTS, blogPostHref } from "@/lib/blog-posts";
+import { getCityBlogPosts, blogPostHref } from "@/lib/blog-posts";
 import { CONTENT_MAX, PAGE_GUTTER_X } from "@/lib/interior-images";
 import { withBrandHighlight } from "./BrandInline";
 import { Reveal } from "./Reveal";
@@ -37,7 +37,7 @@ export function CityBlogPosts() {
         </Reveal>
 
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
-          {BLOG_POSTS.map((post) => (
+          {getCityBlogPosts(location.id).map((post) => (
             <li key={post.slug}>
               <Link
                 href={blogPostHref(location.id, post.slug)}

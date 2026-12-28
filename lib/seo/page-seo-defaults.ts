@@ -43,7 +43,8 @@ export function cmsEntryToPageSeoFields(entry: CmsSeoEntry): PageSeoFields {
 /** Hub + global routes — seeded into Keystatic; kept as dev fallback. */
 export const GLOBAL_PAGE_SEO: Record<"/" | "/projects" | "/privacy", PageSeoFields> = {
   "/": {
-    title: "Choose your studio",
+    title: "Luxury Interior Design | Hyderabad & Bhubaneswar | Vivid In2erio",
+    openGraphTitle: "Luxury Interior Design | Hyderabad & Bhubaneswar | Vivid In2erio",
     description:
       "Vivid In2erio — premium & luxury interiors in Hyderabad and Bhubaneswar. Select your city for consultations, projects, and studio contact.",
     focusKeyword: "premium interiors Hyderabad Bhubaneswar",
@@ -67,7 +68,7 @@ export const GLOBAL_PAGE_SEO: Record<"/" | "/projects" | "/privacy", PageSeoFiel
 /** City home `/hyderabad`, `/bhubaneswar`. */
 export const CITY_HOME_SEO: Record<StudioLocationId, PageSeoFields> = {
   hyderabad: {
-    title: "Hyderabad office",
+    title: "Interior Designers in Hyderabad",
     description:
       "Premium & luxury interiors in Hyderabad — bespoke residential and commercial design, modular kitchens, 3D sign-off, and office-led execution from Secunderabad.",
     focusKeyword: "interior design Hyderabad",
@@ -79,7 +80,7 @@ export const CITY_HOME_SEO: Record<StudioLocationId, PageSeoFields> = {
     ],
   },
   bhubaneswar: {
-    title: "Bhubaneswar studio",
+    title: "Interior Designers in Bhubaneswar",
     description:
       "Premium & luxury interiors in Bhubaneswar — climate-smart homes, modular kitchens, English-led documentation, and Odisha studio execution.",
     focusKeyword: "interior design Bhubaneswar",
@@ -95,14 +96,14 @@ export const CITY_HOME_SEO: Record<StudioLocationId, PageSeoFields> = {
 /** City subpages — key: `{city}/{subpage}`. */
 export const CITY_SUBPAGE_SEO: Record<string, PageSeoFields> = {
   "hyderabad/about": {
-    title: "About · Hyderabad",
+    title: "About Our Hyderabad Interior Design Studio",
     description:
       "Meet the Vivid In2erio Hyderabad office — luxury residential and commercial interiors, founder-led design, and execution from Sainikpuri, Secunderabad.",
     focusKeyword: "about Vivid In2erio Hyderabad",
     keywords: ["Hyderabad interior design studio", "luxury residential interiors"],
   },
   "hyderabad/services": {
-    title: "Services · Hyderabad",
+    title: "Interior Design Services in Hyderabad",
     description:
       "Modular kitchens, full-home interiors, architecture, 3D visualization, and turnkey execution — Hyderabad office services from consultation to handover.",
     focusKeyword: "interior design services Hyderabad",
@@ -115,25 +116,25 @@ export const CITY_SUBPAGE_SEO: Record<string, PageSeoFields> = {
     focusKeyword: "interior design process Hyderabad",
   },
   "hyderabad/architecture": {
-    title: "Architecture · Hyderabad",
+    title: "Architectural Design in Hyderabad",
     description:
       "Architecture from Vivid In2erio Hyderabad — façades and walkthroughs so villa and apartment layouts lock to one roadmap.",
     focusKeyword: "residential architecture Hyderabad",
   },
   "hyderabad/landscaping": {
-    title: "Landscaping · Hyderabad",
+    title: "Landscape Design in Hyderabad",
     description:
       "Landscaping from Vivid In2erio Hyderabad — villa lawns and pool courts, plus apartment terraces, balconies, and podium gardens.",
     focusKeyword: "landscape design Hyderabad",
   },
   "hyderabad/gallery": {
-    title: "Gallery · Hyderabad",
+    title: "Interior Design Portfolio in Hyderabad",
     description:
       "Hyderabad project gallery — kitchens, villas, and apartments with renders, joinery detail, and design-to-delivery outcomes from our Telangana office.",
     focusKeyword: "interior design gallery Hyderabad",
   },
   "hyderabad/projects": {
-    title: "Projects · Hyderabad",
+    title: "Interior Design Projects in Hyderabad",
     description:
       "Named Hyderabad case studies — Delhi kitchen, Indukuri villas, and signature residential work with dedicated pages, scope, and imagery.",
     focusKeyword: "interior design projects Hyderabad",
@@ -170,13 +171,13 @@ export const CITY_SUBPAGE_SEO: Record<string, PageSeoFields> = {
     focusKeyword: "interior design jobs Hyderabad",
   },
   "bhubaneswar/about": {
-    title: "About · Bhubaneswar",
+    title: "About Our Bhubaneswar Interior Design Studio",
     description:
       "Meet the Vivid In2erio Bhubaneswar studio — Odisha-led delivery, climate-aware specifications, and premium residential interiors on Puri Bypass.",
     focusKeyword: "about Vivid In2erio Bhubaneswar",
   },
   "bhubaneswar/services": {
-    title: "Services · Bhubaneswar",
+    title: "Interior Design Services in Bhubaneswar",
     description:
       "Modular kitchens, full-home interiors, and turnkey execution in Bhubaneswar — English-led documentation and Hyderabad fabrication when needed.",
     focusKeyword: "interior design services Bhubaneswar",
@@ -188,25 +189,25 @@ export const CITY_SUBPAGE_SEO: Record<string, PageSeoFields> = {
     focusKeyword: "interior design process Bhubaneswar",
   },
   "bhubaneswar/architecture": {
-    title: "Architecture · Bhubaneswar",
+    title: "Architectural Design in Bhubaneswar",
     description:
       "Architecture from Vivid In2erio Bhubaneswar — façades and walkthroughs tuned for Odisha sun and monsoon.",
     focusKeyword: "residential architecture Bhubaneswar",
   },
   "bhubaneswar/landscaping": {
-    title: "Landscaping · Bhubaneswar",
+    title: "Landscape Design in Bhubaneswar",
     description:
       "Landscaping from Vivid In2erio Bhubaneswar — villa gardens and apartment terraces specified for Odisha rain and heat.",
     focusKeyword: "landscape design Bhubaneswar",
   },
   "bhubaneswar/gallery": {
-    title: "Gallery · Bhubaneswar",
+    title: "Interior Design Portfolio in Bhubaneswar",
     description:
       "Bhubaneswar project gallery — coastal apartments, modular kitchens, and wardrobe studies with renders and milestone-led delivery.",
     focusKeyword: "interior design gallery Bhubaneswar",
   },
   "bhubaneswar/projects": {
-    title: "Projects · Bhubaneswar",
+    title: "Interior Design Projects in Bhubaneswar",
     description:
       "Named Bhubaneswar case studies — coastal apartments, modular kitchens, and Patia corridor work with dedicated project pages.",
     focusKeyword: "interior design projects Bhubaneswar",

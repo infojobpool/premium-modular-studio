@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { BLOG_POSTS, blogPostHref } from "@/lib/blog-posts";
+import { getCityBlogPosts, blogPostHref } from "@/lib/blog-posts";
 import { CONTENT_MAX, PAGE_GUTTER_X } from "@/lib/interior-images";
 import { FOCUS_RING } from "@/lib/ui-classes";
 import { Reveal } from "./Reveal";
@@ -37,7 +37,7 @@ export function HomeMagazineStrip() {
         </Reveal>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-5">
-          {BLOG_POSTS.map((post, i) => (
+          {getCityBlogPosts(location.id).map((post, i) => (
             <motion.li
               key={post.slug}
               initial={{ opacity: 0, y: 12 }}
