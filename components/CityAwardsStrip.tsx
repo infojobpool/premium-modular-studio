@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { homeAwardsForCity } from "@/lib/home-awards";
 import { CONTENT_MAX, PAGE_GUTTER_X } from "@/lib/interior-images";
@@ -36,6 +37,7 @@ function AwardCard({
 export function CityAwardsStrip() {
   const { location } = useStudioLocation();
   const awards = homeAwardsForCity(location.id);
+  const featured = awards.find((award) => award.imageSrc);
   const marqueeAwards = [...awards, ...awards];
   const controls = useAnimationControls();
   const reduceMotion = useReducedMotion();
@@ -49,7 +51,7 @@ export function CityAwardsStrip() {
     }
     controls.start({
       x: [0, -shiftPx],
-      transition: { duration: 26, ease: "linear", repeat: Infinity },
+      transition: { duration: 28, ease: "linear", repeat: Infinity, delay: 2.2 },
     });
   }, [controls, paused, reduceMotion, shiftPx]);
 
@@ -78,6 +80,26 @@ export function CityAwardsStrip() {
         <p className="mt-2 text-center text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
           Recognised across premium interior categories
         </p>
+
+        {featured?.imageSrc ? (
+          <figure className="mx-auto mt-8 overflow-hidden rounded-[1.6rem] border border-ink/12 bg-canvas shadow-[0_22px_48px_-28px_rgba(27,63,46,0.5)]">
+            <div className="relative aspect-[16/9] w-full sm:aspect-[2.1/1]">
+              <Image
+                src={featured.imageSrc}
+                alt={featured.imageAlt ?? featured.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 1100px"
+                className="object-cover object-[center_42%]"
+                priority
+              />
+            </div>
+            <figcaption className="px-5 py-4 text-center sm:px-6">
+              <p className="font-display text-2xl leading-tight text-ink sm:text-[1.85rem]">{featured.title}</p>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-strong">{featured.year}</p>
+              <p className="mx-auto mt-2 max-w-3xl text-sm leading-relaxed text-muted">{featured.note}</p>
+            </figcaption>
+          </figure>
+        ) : null}
 
         <div className="mt-8 overflow-hidden rounded-[1.75rem] border border-ink/12 bg-gradient-to-b from-ink/[0.06] via-panel/30 to-panel/50 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-12px_32px_-8px_rgba(27,63,46,0.08)] sm:p-5">
           {reduceMotion ? (

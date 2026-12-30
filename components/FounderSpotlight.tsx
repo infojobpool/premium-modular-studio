@@ -88,18 +88,35 @@ export function FounderSpotlight({ variant = "full" }: FounderSpotlightProps) {
               {withBrandHighlight(s.bio)}
             </p>
 
-            <ul className={`grid gap-3 ${isCompact ? "mt-5 md:grid-cols-3" : "mt-6 sm:grid-cols-2"}`}>
-              {s.highlights.map((h, i) => (
+            <ul className={`grid gap-3 ${isCompact ? "mt-5 sm:grid-cols-2" : "mt-6 sm:grid-cols-2"}`}>
+              {s.highlights.map((h) => (
                 <li
                   key={`${s.name}-${h.title}`}
-                  className={`rounded-xl border border-ink/10 bg-canvas/75 px-4 py-3 text-sm text-ink/85 ${
-                    !isCompact && i === s.highlights.length - 1 ? "sm:col-span-2" : ""
-                  }`}
+                  className="rounded-xl border border-ink/10 bg-canvas/75 px-4 py-3 text-sm text-ink/85"
                 >
                   <span className="font-semibold text-ink">{h.title}</span> {h.body}
                 </li>
               ))}
             </ul>
+
+            {s.awardImageSrc ? (
+              <figure className="mt-5 overflow-hidden rounded-2xl border border-ink/12 bg-ink/5 shadow-[0_18px_40px_-28px_rgba(27,63,46,0.5)]">
+                <div className={`relative w-full ${isCompact ? "aspect-[16/9]" : "aspect-[16/8]"}`}>
+                  <Image
+                    src={s.awardImageSrc}
+                    alt={s.awardImageAlt ?? s.awardCaption ?? "Award ceremony"}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 720px"
+                    className="object-cover object-[center_42%]"
+                  />
+                </div>
+                {s.awardCaption ? (
+                  <figcaption className="px-4 py-3 text-xs font-medium leading-relaxed text-muted sm:text-sm">
+                    {s.awardCaption}
+                  </figcaption>
+                ) : null}
+              </figure>
+            ) : null}
 
             {isCompact ? (
               <Link

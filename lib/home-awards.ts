@@ -4,9 +4,20 @@ export type HomeAward = {
   title: string;
   year: string;
   note: string;
+  imageSrc?: string;
+  imageAlt?: string;
 };
 
 const SHARED_AWARDS: HomeAward[] = [
+  {
+    title: "Design & Vision D&V ’26",
+    year: "2026",
+    note:
+      "Built Environment Leadership Awards — Certificate of Recognition for excellence in architecture, interior design and real estate.",
+    imageSrc: "/awards/dv-26-leadership.jpg",
+    imageAlt:
+      "Soubhagya Laxmi Nayakk receiving the Design & Vision D&V ’26 Built Environment Leadership Award",
+  },
   {
     title: "India Design Awards",
     year: "2023",

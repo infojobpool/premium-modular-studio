@@ -19,6 +19,10 @@ export type CityLeadershipSpotlight = {
   bio: string;
   imageSrc: string;
   imageAlt: string;
+  /** Optional ceremony still for a recent award. */
+  awardImageSrc?: string;
+  awardImageAlt?: string;
+  awardCaption?: string;
   highlights: CityLeadershipHighlight[];
   /** Compact variant CTA under the card */
   compactCtaLabel: string;
@@ -165,10 +169,19 @@ export const CITY_PAGE_COPY: Record<StudioLocationId, CityPageCopy> = {
       name: "Soubhagya Laxmi Nayakk",
       designation: "Founder & CEO",
       roleLine: "Vivid In2erio",
-      bio: "Recognised for design leadership that balances aesthetics, functionality, and execution discipline across luxury residential projects. Her design direction has shaped a premium, client-first interior practice across Telangana and Odisha.",
+      bio: "Recognised for design leadership that balances aesthetics, functionality, and execution discipline across luxury residential projects. Recently honoured at Designers India’s Design & Vision D&V ’26 Built Environment Leadership Awards. Her design direction has shaped a premium, client-first interior practice across Telangana and Odisha.",
       imageSrc: "/founder-soubhagya-laxmi-nayak.jpg",
       imageAlt: "Soubhagya Laxmi Nayakk, Founder and CEO — Vivid In2erio Hyderabad",
+      awardImageSrc: "/awards/dv-26-leadership.jpg",
+      awardImageAlt:
+        "Soubhagya Laxmi Nayakk receiving the Design & Vision D&V ’26 Built Environment Leadership Award",
+      awardCaption:
+        "Design & Vision D&V ’26 — Built Environment Leadership Awards, Certificate of Recognition.",
       highlights: [
+        {
+          title: "Design & Vision D&V ’26:",
+          body: "Built Environment Leadership Awards — Certificate of Recognition (architecture, interior design & real estate).",
+        },
         {
           title: "India Design Awards 2023:",
           body: "Innovative Articulation of Aesthetics & Functionality for Luxury Residential Projects.",

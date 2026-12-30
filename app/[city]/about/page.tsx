@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { CityPageShell } from "@/components/CityPageShell";
 import { CitySubpageBackLink } from "@/components/CitySubpageBackLink";
 import { About } from "@/components/About";
+import { CityAwardsStrip } from "@/components/CityAwardsStrip";
+import { FounderSpotlight } from "@/components/FounderSpotlight";
 import { StudioTeamSection } from "@/components/StudioTeamSection";
 import { isStudioCity } from "@/lib/city-page-copy";
 import type { StudioLocationId } from "@/lib/locations";
@@ -25,6 +27,8 @@ export default async function CityAboutPage({ params }: Props) {
     <CityPageShell>
       <CitySubpageBackLink city={city} />
       <About />
+      <FounderSpotlight />
+      <CityAwardsStrip />
       <StudioTeamSection />
     </CityPageShell>
   );
