@@ -1,5 +1,6 @@
 import { CityPageShell } from "@/components/CityPageShell";
 import { DesignIdeasStrip } from "@/components/DesignIdeasStrip";
+import { CityAwardsStrip } from "@/components/CityAwardsStrip";
 import { FounderSpotlight } from "@/components/FounderSpotlight";
 import { Hero } from "@/components/Hero";
 import { HomePracticesStrip } from "@/components/HomePracticesStrip";
@@ -18,6 +19,7 @@ export function CityHomePage() {
       <Hero />
       <StudioTrustStrip />
       <FounderSpotlight variant="compact" />
+      <CityAwardsStrip />
       <HomePracticesStrip />
       <DesignIdeasStrip />
       <HomeSheebaVillaStrip />
