@@ -99,7 +99,7 @@ export function FounderSpotlight({ variant = "full" }: FounderSpotlightProps) {
               ))}
             </ul>
 
-            {s.awardImageSrc ? (
+            {s.awardImageSrc && !isCompact ? (
               <figure className="mt-5 overflow-hidden rounded-2xl border border-ink/12 bg-ink/5 shadow-[0_18px_40px_-28px_rgba(27,63,46,0.5)]">
                 <div className={`relative w-full ${isCompact ? "aspect-[16/9]" : "aspect-[16/8]"}`}>
                   <Image
